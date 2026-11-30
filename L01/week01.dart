@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: ชาญวิทย์ แก้วสกุล  รหัสนักศึกษา: 2413110152
 // ============================================================
 //
 // วิธีทำ
@@ -13,6 +13,8 @@
 // ข้อ 5 เป็น Stretch (ฝึกต่อยอด ทำเพิ่มได้)
 //
 // ห้ามลบบรรทัด print ใน main() — อาจารย์ใช้ผลลัพธ์นี้ตรวจ
+
+import 'dart:ffi';
 
 void main() {
   print('--- ข้อ 1 ---');
@@ -44,8 +46,8 @@ void main() {
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
-  return '';
+  double bmi = weight / (height*height);
+  return bmi.toStringAsFixed(2);
 }
 
 // ------------------------------------------------------------
@@ -59,18 +61,17 @@ String bmi(double weight, double height) {
 //      เช่น list.reduce((a, b) => a > b ? a : b)
 // ------------------------------------------------------------
 String average(List<int> numbers) {
-  // TODO
-  return '';
+  int scores = numbers.reduce((a,b) => a+b);
+  double avg = scores / numbers.length;
+  return avg.toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
-  // TODO
-  return 0;
+  return numbers.reduce((a,b) => a>b ? a:b);
 }
 
 int lowest(List<int> numbers) {
-  // TODO
-  return 0;
+  return numbers.reduce((a,b) => a<b ? a:b);
 }
 
 // ------------------------------------------------------------
@@ -91,8 +92,7 @@ const List<Map<String, dynamic>> students = [
 ];
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
-  // TODO
-  return [];
+  return list.where((s) => (s['score'] as int) > 80).map((s) => s['name'] as String).toList();
 }
 
 // ------------------------------------------------------------
@@ -108,8 +108,7 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 //   ถ้าเขียน nickname!.length แล้ว nickname เป็น null จริงๆ จะเกิดอะไรขึ้น
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
-  // TODO
-  return 0;
+  return nickname?.length ?? 0;
 }
 
 // ------------------------------------------------------------
