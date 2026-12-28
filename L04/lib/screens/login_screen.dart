@@ -1,14 +1,33 @@
 // L04 · screens/login_screen.dart — หน้า Login (ข้อ 1 · 2 · 4)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: นายชาญวิทย์ แก้วสกุล  รหัสนักศึกษา: 2413110152
 import 'package:material_ui/material_ui.dart';
 
 import '../app_style.dart';
 
 // TODO 1.6 พิมพ์ import labeled_field และ or_divider ใต้บรรทัดนี้
+import '../widgets/labeled_field.dart';
+import '../widgets/or_divider.dart';
 
 // TODO 2.1 คลิก StatelessWidget → Ctrl + . → Convert to StatefulWidget
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final _emailCtrl = TextEditingController();
+  final _passCtrl = TextEditingController();
+  bool _obscur = true;
+  bool _remember = false;
+
+  @override
+  void dispose() {
+    _emailCtrl.dispose();
+    _passCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,74 +67,78 @@ class LoginScreen extends StatelessWidget {
 
               // ช่องอีเมล: 1.6 ครอบ LabeledField · 2.3 TextFormField · 4.5 validator
               const SizedBox(height: 40),
-              const Text('อีเมล', style: AppText.label),
-              const SizedBox(height: 8),
-              Container(
-                height: 52,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.mail_outline, size: 18, color: AppColors.muted),
-                    SizedBox(width: 10),
-                    Text('you@tni.ac.th', style: AppText.hint),
-                  ],
+
+              LabeledField(
+                label: 'อีเมล',
+                child: TextFormField(
+                  controller: _emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    hintText: 'you@tni.ac.th',
+                    prefixIcon: Icon(Icons.mail_outline, size: 18),
+                  ),
                 ),
               ),
 
               // ช่องรหัสผ่าน: 1.6 ครอบ LabeledField · 2.4 TextFormField + ปุ่มตา · 4.5 validator
               const SizedBox(height: 16),
-              const Text('รหัสผ่าน', style: AppText.label),
-              const SizedBox(height: 8),
-              Container(
-                height: 52,
-                padding: const EdgeInsets.symmetric(horizontal: 14),
-                decoration: BoxDecoration(
-                  border: Border.all(color: AppColors.border, width: 1.5),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: const Row(
-                  children: [
-                    Icon(Icons.lock_outline, size: 18, color: AppColors.muted),
-                    SizedBox(width: 10),
-                    Text('••••••••', style: AppText.hint),
-                  ],
+
+              LabeledField(
+                label: 'รหัสผ่าน',
+                child: TextFormField(
+                  controller: _passCtrl,
+                  obscureText: _obscur,
+                  textInputAction: TextInputAction.done,
+                  decoration: InputDecoration(
+                    hintText: '**********',
+                    prefixIcon: const Icon(Icons.lock_outline, size: 18),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _obscur
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _obscur = !_obscur;
+                        });
+                      },
+                    ),
+                  ),
                 ),
               ),
 
               const SizedBox(height: 12),
-              const Align(
-                alignment: Alignment.centerRight,
-                child: Text('ลืมรหัสผ่าน?', style: AppText.link),
+              Row(
+                children: [
+                  Checkbox(
+                    value: _remember, 
+                    onChanged: (v) {
+                      setState(() {
+                        _remember = v ?? false;
+                      });
+                    }
+                    ),
+                    const Text('จดจำฉันไว้'),
+                    const Spacer(),
+                    const Text('ลืมรหัสผ่าน?', style: AppText.link,),
+                ],
               ),
 
               const SizedBox(height: 24),
               // TODO 1.6 ลบ style: ของปุ่ม (ใช้ Theme) · 4.6 onPressed: _login
               ElevatedButton(
-                style: AppButtons.primary,
                 onPressed: () {},
                 child: const Text('เข้าสู่ระบบ'),
               ),
 
               const SizedBox(height: 16),
               // TODO 1.6 แทน Row แถบ หรือ ด้วย const OrDivider()
-              const Row(
-                children: [
-                  Expanded(child: Divider()),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: Text('หรือ', style: AppText.small),
-                  ),
-                  Expanded(child: Divider()),
-                ],
-              ),
+              const OrDivider(text: 'หรือเข้าสู่ระบบด้วย'),
 
               const SizedBox(height: 16),
               OutlinedButton(
-                style: AppButtons.outline,
                 onPressed: () {},
                 child: const Text('เข้าสู่ระบบด้วยบัญชีคณะ'),
               ),
