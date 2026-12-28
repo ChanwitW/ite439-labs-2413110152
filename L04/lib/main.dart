@@ -17,7 +17,7 @@ import 'theme/app_theme.dart';
 //   3 = Lifecycle Demo ใช้ดูพร้อมกันในคาบ (ไม่ต้องแก้) — demo/lifecycle_demo.dart
 //   4 = แบบฝึกเสริม H1 หน้าจองห้อง (เขียนเองทั้งหน้า) — screens/booking_screen.dart
 //   5 = แบบฝึกเสริม H2 หน้าแจ้งซ่อม (หาบั๊ก 5 จุด) — practice/buggy_repair.dart
-const int kScreen = 1;
+const int kScreen = 2;
 
 void main() {
   runApp(const MyApp());
